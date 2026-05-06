@@ -1,0 +1,1114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Janina Cordova — Virtual Assistant Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --beige:#F5EFE6;
+  --beige2:#EDE3D4;
+  --beige3:#D9C9B0;
+  --brown:#8B6B4A;
+  --brown-dark:#5C4028;
+  --brown-mid:#A07850;
+  --cream:#FBF8F3;
+  --text:#3A2E22;
+  --text-muted:#8B7E70;
+  --white:#FFFFFF;
+  --accent:#C4924E;
+}
+html{scroll-behavior:smooth;}
+body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--text);overflow-x:hidden;}
+
+/* SCROLLBAR */
+::-webkit-scrollbar{width:6px;}
+::-webkit-scrollbar-track{background:var(--beige);}
+::-webkit-scrollbar-thumb{background:var(--brown);border-radius:10px;}
+
+/* NAV */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:200;
+  display:flex;justify-content:space-between;align-items:center;
+  padding:1.2rem 6vw;
+  background:rgba(251,248,243,0.95);
+  backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--beige3);
+}
+.nav-logo{
+  font-family:'Cormorant Garamond',serif;font-weight:600;font-size:1.4rem;
+  color:var(--brown-dark);text-decoration:none;letter-spacing:0.03em;
+}
+.nav-links{display:flex;gap:2.2rem;list-style:none;}
+.nav-links a{
+  text-decoration:none;color:var(--text-muted);
+  font-size:0.82rem;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;
+  transition:color 0.2s;
+}
+.nav-links a:hover{color:var(--brown);}
+.nav-hire{
+  background:var(--brown);color:var(--white)!important;
+  padding:0.5rem 1.4rem;border-radius:100px;
+  transition:background 0.2s!important;
+}
+.nav-hire:hover{background:var(--brown-dark)!important;}
+
+/* HERO */
+#hero{
+  min-height:100vh;
+  display:grid;grid-template-columns:1.1fr 0.9fr;
+  padding-top:80px;
+  background:var(--beige);
+}
+.hero-left{
+  padding:6rem 5vw 5rem 8vw;
+  display:flex;flex-direction:column;justify-content:center;
+  position:relative;
+}
+.hero-greeting{
+  font-family:'Cormorant Garamond',serif;font-style:italic;
+  font-size:1.4rem;color:var(--text-muted);margin-bottom:0.4rem;
+  animation:fadeUp 0.7s ease both;
+}
+.hero-name{
+  font-family:'Cormorant Garamond',serif;font-weight:600;
+  font-size:clamp(3.2rem,5.5vw,5.8rem);line-height:1;
+  letter-spacing:-1px;color:var(--brown-dark);
+  animation:fadeUp 0.7s 0.1s ease both;
+}
+.hero-role{
+  margin-top:1.2rem;font-size:0.9rem;font-weight:500;
+  color:var(--accent);letter-spacing:0.12em;text-transform:uppercase;
+  animation:fadeUp 0.7s 0.2s ease both;
+}
+.hero-divider{
+  width:60px;height:2px;background:var(--beige3);
+  margin:1.5rem 0;animation:fadeUp 0.7s 0.25s ease both;
+}
+.hero-desc{
+  font-size:0.96rem;line-height:1.85;color:var(--text-muted);
+  max-width:420px;animation:fadeUp 0.7s 0.3s ease both;
+}
+.hero-btns{
+  display:flex;gap:1rem;margin-top:2.5rem;flex-wrap:wrap;
+  animation:fadeUp 0.7s 0.4s ease both;
+}
+.btn-warm{
+  background:var(--brown);color:var(--white);
+  padding:0.85rem 2.2rem;border-radius:100px;
+  font-size:0.85rem;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;
+  text-decoration:none;transition:background 0.2s,transform 0.15s;
+  display:inline-block;
+}
+.btn-warm:hover{background:var(--brown-dark);transform:translateY(-2px);}
+.btn-outline{
+  background:transparent;color:var(--brown);
+  padding:0.85rem 2.2rem;border-radius:100px;
+  font-size:0.85rem;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;
+  text-decoration:none;border:1.5px solid var(--brown);
+  transition:all 0.2s;display:inline-block;
+}
+.btn-outline:hover{background:var(--brown);color:var(--white);transform:translateY(-2px);}
+.hero-socials{
+  display:flex;gap:1rem;margin-top:3rem;
+  animation:fadeUp 0.7s 0.5s ease both;
+}
+.social-icon{
+  width:38px;height:38px;border-radius:50%;
+  background:var(--beige2);border:1px solid var(--beige3);
+  display:flex;align-items:center;justify-content:center;
+  color:var(--brown);font-size:0.72rem;font-weight:700;
+  text-decoration:none;transition:all 0.2s;letter-spacing:0;
+}
+.social-icon:hover{background:var(--brown);color:var(--white);}
+
+.hero-right{
+  background:var(--brown);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:4rem 3rem;position:relative;overflow:hidden;
+}
+.hero-photo-frame{
+  width:280px;height:340px;border-radius:50% 50% 50% 50% / 60% 60% 40% 40%;
+  background:var(--beige2);
+  border:6px solid rgba(255,255,255,0.15);
+  display:flex;align-items:center;justify-content:center;
+  position:relative;z-index:2;
+  overflow:hidden;
+  box-shadow:0 30px 80px rgba(0,0,0,0.2);
+}
+.hero-photo-placeholder{
+  width:100%;height:100%;
+  background:linear-gradient(160deg,var(--beige3),var(--beige2));
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:0.6rem;
+}
+.hero-photo-placeholder span{
+  font-family:'Cormorant Garamond',serif;font-size:4rem;color:var(--brown);opacity:0.4;
+}
+.hero-photo-placeholder p{font-size:0.75rem;color:var(--brown);opacity:0.6;font-weight:500;}
+.hero-deco{
+  position:absolute;width:300px;height:300px;border-radius:50%;
+  border:1px solid rgba(255,255,255,0.08);
+}
+.hero-deco:nth-child(1){width:400px;height:400px;top:-100px;right:-100px;}
+.hero-deco:nth-child(2){width:250px;height:250px;bottom:-50px;left:-50px;}
+.hero-stats{
+  display:grid;grid-template-columns:1fr 1fr;gap:1rem;
+  margin-top:2.5rem;width:100%;max-width:280px;position:relative;z-index:2;
+}
+.hero-stat{
+  background:rgba(255,255,255,0.1);
+  border:1px solid rgba(255,255,255,0.15);
+  border-radius:14px;padding:1.1rem;text-align:center;
+}
+.hero-stat-num{
+  font-family:'Cormorant Garamond',serif;font-weight:600;font-size:1.8rem;
+  color:var(--white);line-height:1;
+}
+.hero-stat-label{font-size:0.68rem;color:rgba(255,255,255,0.6);margin-top:0.3rem;font-weight:500;letter-spacing:0.04em;}
+
+/* SECTION COMMONS */
+.section-wrap{padding:6rem 8vw;}
+.section-label{
+  font-size:0.72rem;font-weight:600;letter-spacing:0.15em;text-transform:uppercase;
+  color:var(--accent);margin-bottom:0.8rem;
+}
+.section-title{
+  font-family:'Cormorant Garamond',serif;font-weight:600;
+  font-size:clamp(2rem,3.5vw,3rem);color:var(--brown-dark);
+  line-height:1.1;margin-bottom:1.5rem;
+}
+.section-title em{font-style:italic;color:var(--brown);}
+
+/* ABOUT */
+#about{background:var(--cream);}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center;}
+.about-text p{font-size:0.97rem;line-height:1.9;color:var(--text-muted);margin-bottom:1.2rem;}
+.about-highlights{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:2rem;}
+.highlight-box{
+  background:var(--beige);border-radius:16px;padding:1.4rem;
+  border:1px solid var(--beige3);
+}
+.highlight-num{
+  font-family:'Cormorant Garamond',serif;font-weight:600;font-size:2rem;
+  color:var(--brown);
+}
+.highlight-label{font-size:0.8rem;color:var(--text-muted);font-weight:500;margin-top:0.2rem;}
+.about-img-box{
+  background:var(--beige);border-radius:24px;
+  height:420px;display:flex;align-items:center;justify-content:center;
+  border:1px solid var(--beige3);position:relative;overflow:hidden;
+}
+.about-img-box::before{
+  content:'JC';font-family:'Cormorant Garamond',serif;
+  font-size:12rem;font-weight:600;color:var(--beige3);
+  position:absolute;line-height:1;
+}
+.about-img-box p{
+  position:relative;z-index:2;font-size:0.85rem;color:var(--text-muted);
+  text-align:center;padding:1rem;
+}
+.about-badges{display:flex;gap:0.6rem;flex-wrap:wrap;margin-top:2rem;}
+.badge{
+  padding:0.4rem 1rem;border-radius:100px;
+  background:var(--beige2);border:1px solid var(--beige3);
+  font-size:0.78rem;font-weight:500;color:var(--brown);
+}
+
+/* TOOLS */
+#tools{background:var(--beige);}
+.tools-intro{max-width:600px;margin-bottom:3.5rem;}
+.tools-intro p{font-size:0.96rem;line-height:1.8;color:var(--text-muted);}
+.tools-categories{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;}
+.tool-cat{
+  background:var(--cream);border-radius:20px;padding:2rem;
+  border:1px solid var(--beige3);
+  transition:transform 0.2s,box-shadow 0.2s;
+}
+.tool-cat:hover{transform:translateY(-4px);box-shadow:0 20px 50px rgba(139,107,74,0.12);}
+.tool-cat-name{
+  font-family:'Cormorant Garamond',serif;font-weight:600;font-size:1.15rem;
+  color:var(--brown-dark);margin-bottom:1.2rem;
+}
+.tool-list{display:flex;flex-wrap:wrap;gap:0.5rem;}
+.tool-pill{
+  display:flex;align-items:center;gap:0.4rem;
+  padding:0.4rem 0.9rem;border-radius:100px;
+  background:var(--beige2);border:1px solid var(--beige3);
+  font-size:0.78rem;font-weight:500;color:var(--brown-dark);
+}
+.tool-dot{width:7px;height:7px;border-radius:50%;background:var(--accent);flex-shrink:0;}
+
+/* SERVICES */
+#services{background:var(--cream);}
+.services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:3rem;}
+.service-card{
+  background:var(--beige);border-radius:20px;padding:2.2rem;
+  border:1px solid var(--beige3);
+  transition:all 0.25s;cursor:default;
+}
+.service-card:hover{background:var(--brown);border-color:var(--brown);}
+.service-card:hover .service-icon{background:rgba(255,255,255,0.15);}
+.service-card:hover .service-title{color:var(--white);}
+.service-card:hover .service-desc{color:rgba(255,255,255,0.75);}
+.service-card:hover .service-num{color:rgba(255,255,255,0.25);}
+.service-icon{
+  width:52px;height:52px;border-radius:14px;
+  background:var(--beige2);border:1px solid var(--beige3);
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Cormorant Garamond',serif;font-size:1.3rem;font-weight:600;
+  color:var(--brown);margin-bottom:1.5rem;transition:background 0.25s;
+}
+.service-num{
+  font-family:'Cormorant Garamond',serif;font-size:0.85rem;
+  color:var(--beige3);font-weight:600;margin-bottom:0.5rem;transition:color 0.25s;
+}
+.service-title{
+  font-family:'Cormorant Garamond',serif;font-weight:600;font-size:1.25rem;
+  color:var(--brown-dark);margin-bottom:0.8rem;transition:color 0.25s;
+}
+.service-desc{font-size:0.88rem;line-height:1.75;color:var(--text-muted);transition:color 0.25s;}
+
+/* WORK EXPERIENCE */
+#experience{background:var(--beige);}
+.exp-timeline{margin-top:3rem;position:relative;}
+.exp-timeline::before{
+  content:'';position:absolute;left:14px;top:0;bottom:0;width:1px;
+  background:var(--beige3);
+}
+.exp-item{
+  display:flex;gap:2.5rem;padding-bottom:3rem;position:relative;
+}
+.exp-dot{
+  width:30px;height:30px;border-radius:50%;
+  background:var(--brown);border:4px solid var(--beige);
+  flex-shrink:0;margin-top:2px;
+  box-shadow:0 0 0 6px var(--beige);
+  position:relative;z-index:1;
+}
+.exp-content{
+  background:var(--cream);border-radius:16px;padding:1.8rem 2rem;
+  border:1px solid var(--beige3);flex:1;
+  transition:box-shadow 0.2s;
+}
+.exp-content:hover{box-shadow:0 10px 40px rgba(139,107,74,0.1);}
+.exp-year{
+  font-size:0.72rem;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;
+  color:var(--accent);margin-bottom:0.5rem;
+}
+.exp-title{
+  font-family:'Cormorant Garamond',serif;font-weight:600;font-size:1.2rem;
+  color:var(--brown-dark);margin-bottom:0.3rem;
+}
+.exp-company{font-size:0.85rem;color:var(--brown);font-weight:500;margin-bottom:0.8rem;}
+.exp-desc{font-size:0.88rem;line-height:1.75;color:var(--text-muted);}
+.exp-tags{display:flex;flex-wrap:wrap;gap:0.4rem;margin-top:1rem;}
+.exp-tag{
+  font-size:0.72rem;padding:0.25rem 0.75rem;border-radius:100px;
+  background:var(--beige2);color:var(--brown);font-weight:500;
+  border:1px solid var(--beige3);
+}
+
+/* EDUCATION */
+#education{background:var(--cream);}
+.edu-grid{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:start;margin-top:3rem;}
+.edu-item{
+  background:var(--beige);border-radius:16px;padding:1.8rem;
+  border:1px solid var(--beige3);margin-bottom:1.2rem;
+  display:flex;gap:1.2rem;align-items:flex-start;
+  transition:transform 0.2s;
+}
+.edu-item:hover{transform:translateX(6px);}
+.edu-icon{
+  width:42px;height:42px;flex-shrink:0;border-radius:12px;
+  background:var(--brown);display:flex;align-items:center;justify-content:center;
+  color:var(--white);font-family:'Cormorant Garamond',serif;font-size:0.8rem;font-weight:600;
+  letter-spacing:0.02em;
+}
+.edu-year{font-size:0.72rem;font-weight:600;color:var(--accent);margin-bottom:0.3rem;letter-spacing:0.08em;}
+.edu-degree{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:1rem;color:var(--brown-dark);margin-bottom:0.2rem;}
+.edu-school{font-size:0.82rem;color:var(--text-muted);}
+
+/* SAMPLE WORKS */
+#works{background:var(--beige);}
+.works-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;
+  margin-top:3rem;
+}
+.work-item{
+  border-radius:16px;overflow:hidden;
+  border:1px solid var(--beige3);
+  background:var(--cream);
+  aspect-ratio:1;
+  display:flex;align-items:center;justify-content:center;
+  position:relative;cursor:pointer;
+  transition:transform 0.2s;
+}
+.work-item:hover{transform:scale(1.02);}
+.work-item:hover .work-overlay{opacity:1;}
+.work-bg{
+  position:absolute;inset:0;
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Cormorant Garamond',serif;font-size:4rem;font-weight:600;opacity:0.15;
+  color:var(--brown);
+}
+.work-overlay{
+  position:absolute;inset:0;
+  background:rgba(92,64,40,0.85);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  opacity:0;transition:opacity 0.25s;padding:1.5rem;text-align:center;
+}
+.work-overlay-title{
+  font-family:'Cormorant Garamond',serif;font-weight:600;font-size:1.1rem;
+  color:var(--white);margin-bottom:0.4rem;
+}
+.work-overlay-cat{font-size:0.75rem;color:rgba(255,255,255,0.65);font-weight:500;letter-spacing:0.08em;text-transform:uppercase;}
+.work-label{
+  position:absolute;bottom:1rem;left:1rem;right:1rem;
+  background:var(--cream);border-radius:10px;padding:0.7rem 1rem;
+  font-size:0.78rem;font-weight:600;color:var(--brown);
+  border:1px solid var(--beige3);
+}
+
+/* TESTIMONIALS */
+#testimonials{background:var(--cream);}
+.testimonials-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-top:3rem;}
+.testimonial-card{
+  background:var(--beige);border-radius:20px;padding:2rem;
+  border:1px solid var(--beige3);
+  transition:transform 0.2s;
+}
+.testimonial-card:hover{transform:translateY(-3px);}
+.testimonial-stars{color:var(--accent);font-size:0.9rem;margin-bottom:1rem;letter-spacing:0.2em;}
+.testimonial-text{
+  font-family:'Cormorant Garamond',serif;font-style:italic;
+  font-size:1.05rem;line-height:1.75;color:var(--brown-dark);margin-bottom:1.5rem;
+}
+.testimonial-author{display:flex;align-items:center;gap:0.9rem;}
+.author-avatar{
+  width:40px;height:40px;border-radius:50%;
+  background:var(--beige3);display:flex;align-items:center;justify-content:center;
+  font-family:'Cormorant Garamond',serif;font-weight:600;font-size:0.9rem;color:var(--brown);
+  flex-shrink:0;
+}
+.author-name{font-weight:600;font-size:0.88rem;color:var(--brown-dark);}
+.author-role{font-size:0.78rem;color:var(--text-muted);}
+
+/* CERTIFICATES */
+#certificates{background:var(--beige);}
+.certs-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem;margin-top:3rem;}
+.cert-card{
+  background:var(--cream);border-radius:16px;padding:1.8rem 1.5rem;
+  border:1px solid var(--beige3);text-align:center;
+  transition:all 0.2s;
+}
+.cert-card:hover{background:var(--brown);border-color:var(--brown);}
+.cert-card:hover .cert-title{color:var(--white);}
+.cert-card:hover .cert-issuer{color:rgba(255,255,255,0.65);}
+.cert-card:hover .cert-year{color:rgba(255,255,255,0.45);}
+.cert-icon{
+  width:48px;height:48px;margin:0 auto 1.2rem;border-radius:50%;
+  background:var(--beige);border:1.5px solid var(--beige3);
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Cormorant Garamond',serif;font-size:1.2rem;font-weight:600;color:var(--brown);
+}
+.cert-title{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:0.98rem;color:var(--brown-dark);margin-bottom:0.4rem;transition:color 0.2s;}
+.cert-issuer{font-size:0.78rem;color:var(--text-muted);margin-bottom:0.3rem;transition:color 0.2s;}
+.cert-year{font-size:0.72rem;color:var(--beige3);font-weight:600;transition:color 0.2s;}
+
+/* CONTACT */
+#contact{background:var(--brown-dark);}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:6rem;align-items:start;}
+.contact-left .section-label{color:rgba(245,239,230,0.5);}
+.contact-left .section-title{color:var(--beige);}
+.contact-left .section-title em{color:var(--beige3);}
+.contact-intro{font-size:0.97rem;line-height:1.85;color:rgba(245,239,230,0.7);margin-bottom:3rem;}
+.contact-details{display:flex;flex-direction:column;gap:1.2rem;}
+.contact-row{
+  display:flex;align-items:center;gap:1.2rem;
+  padding:1.1rem 1.5rem;border-radius:14px;
+  background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.08);
+  text-decoration:none;transition:background 0.2s;
+}
+.contact-row:hover{background:rgba(255,255,255,0.1);}
+.contact-row-icon{
+  width:38px;height:38px;border-radius:10px;
+  background:var(--accent);display:flex;align-items:center;justify-content:center;
+  flex-shrink:0;color:var(--white);font-size:0.75rem;font-weight:700;
+}
+.contact-row-label{font-size:0.7rem;color:rgba(245,239,230,0.5);margin-bottom:0.2rem;font-weight:500;letter-spacing:0.06em;text-transform:uppercase;}
+.contact-row-value{font-size:0.9rem;color:var(--beige);font-weight:500;}
+.form-wrap{background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.08);border-radius:24px;padding:2.5rem;}
+.form-wrap h3{
+  font-family:'Cormorant Garamond',serif;font-weight:600;font-size:1.5rem;
+  color:var(--beige);margin-bottom:2rem;
+}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem;}
+.form-group{margin-bottom:1.1rem;}
+.form-group label{
+  display:block;font-size:0.72rem;font-weight:600;text-transform:uppercase;
+  letter-spacing:0.08em;color:rgba(245,239,230,0.6);margin-bottom:0.5rem;
+}
+.form-group input,
+.form-group textarea,
+.form-group select{
+  width:100%;padding:0.85rem 1.1rem;
+  background:rgba(255,255,255,0.07);
+  border:1px solid rgba(255,255,255,0.12);
+  border-radius:10px;color:var(--beige);
+  font-family:'DM Sans',sans-serif;font-size:0.9rem;outline:none;
+  transition:border-color 0.2s,background 0.2s;
+}
+.form-group input::placeholder,
+.form-group textarea::placeholder{color:rgba(245,239,230,0.3);}
+.form-group input:focus,
+.form-group textarea:focus{
+  border-color:var(--accent);background:rgba(255,255,255,0.1);
+}
+.form-group select option{background:var(--brown-dark);color:var(--beige);}
+.form-group textarea{min-height:110px;resize:vertical;}
+.form-submit{
+  width:100%;padding:1rem;border-radius:100px;
+  background:var(--accent);color:var(--white);
+  font-family:'DM Sans',sans-serif;font-weight:600;font-size:0.9rem;
+  letter-spacing:0.06em;text-transform:uppercase;
+  border:none;cursor:pointer;margin-top:0.5rem;
+  transition:background 0.2s,transform 0.15s;
+}
+.form-submit:hover{background:var(--brown-mid);transform:translateY(-2px);}
+
+/* FOOTER */
+footer{
+  background:#2A1E12;padding:2.5rem 8vw;
+  display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;
+}
+footer p{font-size:0.82rem;color:rgba(245,239,230,0.35);}
+.footer-brand{
+  font-family:'Cormorant Garamond',serif;font-weight:600;font-size:1.2rem;color:var(--beige3);
+}
+
+/* ANIMATIONS */
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(28px);}
+  to{opacity:1;transform:translateY(0);}
+}
+.reveal{opacity:0;transform:translateY(30px);transition:opacity 0.7s ease,transform 0.7s ease;}
+.reveal.visible{opacity:1;transform:translateY(0);}
+.reveal-delay-1{transition-delay:0.1s;}
+.reveal-delay-2{transition-delay:0.2s;}
+.reveal-delay-3{transition-delay:0.3s;}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  #hero,#about .about-grid,#contact .contact-grid,.edu-grid{grid-template-columns:1fr;}
+  .hero-left{padding:5rem 6vw 3rem;}
+  .hero-right{padding:3rem 6vw;}
+  .tools-categories,.services-grid,.certs-grid{grid-template-columns:1fr 1fr;}
+  .works-grid{grid-template-columns:1fr 1fr;}
+  .about-img-box{display:none;}
+  .section-wrap{padding:5rem 6vw;}
+}
+@media(max-width:600px){
+  nav{padding:1rem 5vw;}
+  .nav-links{gap:1rem;}
+  .tools-categories,.services-grid,.certs-grid,.testimonials-grid{grid-template-columns:1fr;}
+  .works-grid{grid-template-columns:1fr 1fr;}
+  .form-row{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#hero" class="nav-logo">Janina Cordova</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#works">Portfolio</a></li>
+    <li><a href="#testimonials">Reviews</a></li>
+    <li><a href="#contact" class="nav-hire">Hire Me</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-left">
+    <p class="hero-greeting">Hello, I'm</p>
+    <h1 class="hero-name">Janina<br>Cordova</h1>
+    <p class="hero-role">General VA &nbsp;·&nbsp; Social Media VA</p>
+    <div class="hero-divider"></div>
+    <p class="hero-desc">A reliable, detail-oriented Virtual Assistant helping entrepreneurs and small businesses stay organized, grow their online presence, and focus on what they do best.</p>
+    <div class="hero-btns">
+      <a href="#works" class="btn-warm">View My Work</a>
+      <a href="#contact" class="btn-outline">Let's Work Together</a>
+    </div>
+    <div class="hero-socials">
+      <a href="#" class="social-icon">FB</a>
+      <a href="#" class="social-icon">IG</a>
+      <a href="#" class="social-icon">LI</a>
+      <a href="#" class="social-icon">TK</a>
+      <a href="#" class="social-icon">WA</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-deco"></div>
+    <div class="hero-deco"></div>
+    <div class="hero-photo-frame">
+      <div class="hero-photo-placeholder">
+        <span>JC</span>
+        <p>Add your photo here</p>
+      </div>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <div class="hero-stat-num">3+</div>
+        <div class="hero-stat-label">Years Experience</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num">50+</div>
+        <div class="hero-stat-label">Happy Clients</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num">100%</div>
+        <div class="hero-stat-label">Remote Ready</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num">24h</div>
+        <div class="hero-stat-label">Response Time</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-wrap">
+    <div class="about-grid">
+      <div class="about-text reveal">
+        <p class="section-label">About Me</p>
+        <h2 class="section-title">Your reliable partner <em>behind the scenes</em></h2>
+        <p>Hi! I'm Janina — a dedicated General and Social Media Virtual Assistant based in the Philippines. I specialize in helping busy entrepreneurs take back their time by handling the tasks that keep their business running smoothly.</p>
+        <p>With a background in administration and digital marketing, I bring a blend of organizational precision and creative thinking to everything I do. Whether it's managing your inbox, growing your Instagram, or keeping your projects on track — I've got you covered.</p>
+        <p>I'm passionate about building long-term partnerships with my clients and delivering results that genuinely make a difference.</p>
+        <div class="about-badges">
+          <span class="badge">Organized</span>
+          <span class="badge">Detail-Oriented</span>
+          <span class="badge">Proactive</span>
+          <span class="badge">Creative</span>
+          <span class="badge">Reliable</span>
+        </div>
+        <div class="about-highlights">
+          <div class="highlight-box reveal reveal-delay-1">
+            <div class="highlight-num">3+</div>
+            <div class="highlight-label">Years as a VA</div>
+          </div>
+          <div class="highlight-box reveal reveal-delay-2">
+            <div class="highlight-num">50+</div>
+            <div class="highlight-label">Projects Completed</div>
+          </div>
+          <div class="highlight-box reveal reveal-delay-3">
+            <div class="highlight-num">10+</div>
+            <div class="highlight-label">Tools Mastered</div>
+          </div>
+          <div class="highlight-box reveal reveal-delay-1">
+            <div class="highlight-num">5★</div>
+            <div class="highlight-label">Average Rating</div>
+          </div>
+        </div>
+      </div>
+      <div class="about-img-box reveal">
+        <p>Add a professional photo of yourself here</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TOOLS -->
+<section id="tools">
+  <div class="section-wrap">
+    <div class="tools-intro reveal">
+      <p class="section-label">Tools &amp; Systems</p>
+      <h2 class="section-title">What I work <em>with</em></h2>
+      <p>I'm proficient in a wide range of tools and platforms that help me deliver fast, high-quality results for my clients.</p>
+    </div>
+    <div class="tools-categories">
+      <div class="tool-cat reveal">
+        <div class="tool-cat-name">Social Media</div>
+        <div class="tool-list">
+          <span class="tool-pill"><span class="tool-dot"></span>Meta Business Suite</span>
+          <span class="tool-pill"><span class="tool-dot"></span>Later</span>
+          <span class="tool-pill"><span class="tool-dot"></span>Buffer</span>
+          <span class="tool-pill"><span class="tool-dot"></span>Hootsuite</span>
+          <span class="tool-pill"><span class="tool-dot"></span>Canva</span>
+          <span class="tool-pill"><span class="tool-dot"></span>CapCut</span>
+        </div>
+      </div>
+      <div class="tool-cat reveal reveal-delay-1">
+        <div class="tool-cat-name">Project Management</div>
+        <div class="tool-list">
+          <span class="tool-pill"><span class="tool-dot"></span>Notion</span>
+          <span class="tool-pill"><span class="tool-dot"></span>Trello</span>
+          <span class="tool-pill"><span class="tool-dot"></span>Asana</span>
+          <span class="tool-pill"><span class="tool-dot"></span>ClickUp</span>
+          <span class="tool-pill"><span class="tool-dot"></span>Monday.com</span>
+          <span class="tool-pill"><span class="tool-dot"></span>Airtable</span>
+        </div>
+      </div>
+      <div class="tool-cat reveal reveal-delay-2">
+        <div class="tool-cat-name">Communication</div>
+        <div class="tool-list">
+          <span class="tool-pill"><span class="tool-dot"></span>Slack</span>
+          <span class="tool-pill"><span class="tool-dot"></span>Zoom</span>
+          <span class="tool-pill"><span class="tool-dot"></span>Google Meet</span>
+          <span class="tool-pill"><span class="tool-dot"></span>Gmail</span>
+          <span class="tool-pill"><span class="tool-dot"></span>WhatsApp</span>
+          <span class="tool-pill"><span class="tool-dot"></span>Microsoft Teams</span>
+        </div>
+      </div>
+      <div class="tool-cat reveal">
+        <div class="tool-cat-name">Admin &amp; Productivity</div>
+        <div class="tool-list">
+          <span class="tool-pill"><span class="tool-dot"></span>Google Workspace</span>
+          <span class="tool-pill"><span class="tool-dot"></span>Microsoft Office</span>
+          <span class="tool-pill"><span class="tool-dot"></span>Calendly</span>
+          <span class="tool-pill"><span class="tool-dot"></span>Loom</span>
+          <span class="tool-pill"><span class="tool-dot"></span>LastPass</span>
+        </div>
+      </div>
+      <div class="tool-cat reveal reveal-delay-1">
+        <div class="tool-cat-name">E-Commerce</div>
+        <div class="tool-list">
+          <span class="tool-pill"><span class="tool-dot"></span>Shopify</span>
+          <span class="tool-pill"><span class="tool-dot"></span>Etsy</span>
+          <span class="tool-pill"><span class="tool-dot"></span>WooCommerce</span>
+          <span class="tool-pill"><span class="tool-dot"></span>Amazon Seller</span>
+          <span class="tool-pill"><span class="tool-dot"></span>Gorgias</span>
+        </div>
+      </div>
+      <div class="tool-cat reveal reveal-delay-2">
+        <div class="tool-cat-name">Finance &amp; Invoicing</div>
+        <div class="tool-list">
+          <span class="tool-pill"><span class="tool-dot"></span>QuickBooks</span>
+          <span class="tool-pill"><span class="tool-dot"></span>Wave</span>
+          <span class="tool-pill"><span class="tool-dot"></span>PayPal</span>
+          <span class="tool-pill"><span class="tool-dot"></span>Wise</span>
+          <span class="tool-pill"><span class="tool-dot"></span>FreshBooks</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="section-wrap">
+    <div class="reveal">
+      <p class="section-label">What I Offer</p>
+      <h2 class="section-title">My <em>Services</em></h2>
+    </div>
+    <div class="services-grid">
+      <div class="service-card reveal">
+        <div class="service-num">01</div>
+        <div class="service-icon">SM</div>
+        <div class="service-title">Social Media Management</div>
+        <div class="service-desc">Full management of your social media accounts — content planning, graphic creation, scheduling, hashtag research, and community engagement.</div>
+      </div>
+      <div class="service-card reveal reveal-delay-1">
+        <div class="service-num">02</div>
+        <div class="service-icon">CC</div>
+        <div class="service-title">Content Creation</div>
+        <div class="service-desc">Eye-catching graphics, Reels & TikTok scripts, captions, and branded content tailored to your audience and business goals.</div>
+      </div>
+      <div class="service-card reveal reveal-delay-2">
+        <div class="service-num">03</div>
+        <div class="service-icon">GA</div>
+        <div class="service-title">General VA Services</div>
+        <div class="service-desc">Inbox management, calendar scheduling, data entry, research, travel coordination, and day-to-day admin support.</div>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-num">04</div>
+        <div class="service-icon">CS</div>
+        <div class="service-title">Customer Support</div>
+        <div class="service-desc">Handling customer inquiries, DMs, comments, and complaints professionally and promptly across all platforms.</div>
+      </div>
+      <div class="service-card reveal reveal-delay-1">
+        <div class="service-num">05</div>
+        <div class="service-icon">PM</div>
+        <div class="service-title">Project Management</div>
+        <div class="service-desc">Keeping your projects organized with clear timelines, task boards, SOPs, and progress updates using your preferred tools.</div>
+      </div>
+      <div class="service-card reveal reveal-delay-2">
+        <div class="service-num">06</div>
+        <div class="service-icon">RE</div>
+        <div class="service-title">Research &amp; Lead Gen</div>
+        <div class="service-desc">Market research, competitor analysis, lead generation, and detailed reports to help you make informed business decisions.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-wrap">
+    <div class="reveal">
+      <p class="section-label">Work Experience</p>
+      <h2 class="section-title">My professional <em>journey</em></h2>
+    </div>
+    <div class="exp-timeline">
+      <div class="exp-item reveal">
+        <div class="exp-dot"></div>
+        <div class="exp-content">
+          <div class="exp-year">2023 – Present</div>
+          <div class="exp-title">Social Media Virtual Assistant</div>
+          <div class="exp-company">Freelance · Remote (US Client)</div>
+          <div class="exp-desc">Managed Instagram, Facebook, and TikTok accounts for a lifestyle brand. Developed monthly content calendars, created Canva graphics, wrote captions, and grew the brand's combined following from 5K to 22K in under a year.</div>
+          <div class="exp-tags"><span class="exp-tag">Social Media</span><span class="exp-tag">Canva</span><span class="exp-tag">CapCut</span><span class="exp-tag">Later</span></div>
+        </div>
+      </div>
+      <div class="exp-item reveal">
+        <div class="exp-dot"></div>
+        <div class="exp-content">
+          <div class="exp-year">2022 – 2023</div>
+          <div class="exp-title">General Virtual Assistant</div>
+          <div class="exp-company">E-Commerce Business · Remote (AU Client)</div>
+          <div class="exp-desc">Provided comprehensive VA support including inbox management, order processing, customer service, and supplier coordination for a Shopify-based beauty brand.</div>
+          <div class="exp-tags"><span class="exp-tag">Shopify</span><span class="exp-tag">Gmail</span><span class="exp-tag">Gorgias</span><span class="exp-tag">Trello</span></div>
+        </div>
+      </div>
+      <div class="exp-item reveal">
+        <div class="exp-dot"></div>
+        <div class="exp-content">
+          <div class="exp-year">2021 – 2022</div>
+          <div class="exp-title">Executive Assistant</div>
+          <div class="exp-company">Online Coaching Business · Remote (UK Client)</div>
+          <div class="exp-desc">Managed the coach's calendar, email correspondence, client onboarding, Zoom session scheduling, and weekly newsletter drafts. Streamlined operations using Notion and ClickUp.</div>
+          <div class="exp-tags"><span class="exp-tag">Notion</span><span class="exp-tag">ClickUp</span><span class="exp-tag">Zoom</span><span class="exp-tag">Mailchimp</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="section-wrap">
+    <div class="reveal">
+      <p class="section-label">Education &amp; Training</p>
+      <h2 class="section-title">My background &amp; <em>learning</em></h2>
+    </div>
+    <div class="edu-grid">
+      <div>
+        <h3 style="font-family:'Cormorant Garamond',serif;font-weight:600;font-size:1.1rem;color:var(--brown-dark);margin-bottom:1.2rem;margin-top:1.5rem;">Formal Education</h3>
+        <div class="edu-item reveal">
+          <div class="edu-icon">BS</div>
+          <div>
+            <div class="edu-year">2017 – 2021</div>
+            <div class="edu-degree">BS Information Technology</div>
+            <div class="edu-school">University of Mindanao, Davao City</div>
+          </div>
+        </div>
+        <div class="edu-item reveal">
+          <div class="edu-icon">SH</div>
+          <div>
+            <div class="edu-year">2015 – 2017</div>
+            <div class="edu-degree">Senior High School — STEM Strand</div>
+            <div class="edu-school">Davao City National High School</div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <h3 style="font-family:'Cormorant Garamond',serif;font-weight:600;font-size:1.1rem;color:var(--brown-dark);margin-bottom:1.2rem;margin-top:1.5rem;">VA Training &amp; Courses</h3>
+        <div class="edu-item reveal">
+          <div class="edu-icon">VA</div>
+          <div>
+            <div class="edu-year">2021</div>
+            <div class="edu-degree">Virtual Assistant Masterclass</div>
+            <div class="edu-school">John Pagulayan VA Training</div>
+          </div>
+        </div>
+        <div class="edu-item reveal">
+          <div class="edu-icon">SM</div>
+          <div>
+            <div class="edu-year">2022</div>
+            <div class="edu-degree">Social Media Marketing Bootcamp</div>
+            <div class="edu-school">FVA Business Consultancy</div>
+          </div>
+        </div>
+        <div class="edu-item reveal">
+          <div class="edu-icon">GD</div>
+          <div>
+            <div class="edu-year">2022</div>
+            <div class="edu-degree">Graphic Design with Canva</div>
+            <div class="edu-school">Udemy Online Course</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SAMPLE WORKS -->
+<section id="works">
+  <div class="section-wrap">
+    <div class="reveal">
+      <p class="section-label">Portfolio</p>
+      <h2 class="section-title">Sample <em>Works</em></h2>
+    </div>
+    <div class="works-grid">
+      <div class="work-item reveal">
+        <div class="work-bg">IG</div>
+        <div class="work-overlay">
+          <div class="work-overlay-title">Instagram Feed Design</div>
+          <div class="work-overlay-cat">Content Creation</div>
+        </div>
+        <div class="work-label">Instagram Content</div>
+      </div>
+      <div class="work-item reveal reveal-delay-1" style="background:var(--beige2);">
+        <div class="work-bg">FB</div>
+        <div class="work-overlay">
+          <div class="work-overlay-title">Facebook Ad Creatives</div>
+          <div class="work-overlay-cat">Social Media Ads</div>
+        </div>
+        <div class="work-label">Facebook Ads</div>
+      </div>
+      <div class="work-item reveal reveal-delay-2" style="background:var(--beige3);">
+        <div class="work-bg">TK</div>
+        <div class="work-overlay">
+          <div class="work-overlay-title">TikTok Video Strategy</div>
+          <div class="work-overlay-cat">Short-Form Video</div>
+        </div>
+        <div class="work-label">TikTok Content</div>
+      </div>
+      <div class="work-item reveal" style="background:var(--beige2);">
+        <div class="work-bg">CA</div>
+        <div class="work-overlay">
+          <div class="work-overlay-title">Brand Canva Templates</div>
+          <div class="work-overlay-cat">Graphic Design</div>
+        </div>
+        <div class="work-label">Canva Graphics</div>
+      </div>
+      <div class="work-item reveal reveal-delay-1">
+        <div class="work-bg">DB</div>
+        <div class="work-overlay">
+          <div class="work-overlay-title">Notion Dashboard Setup</div>
+          <div class="work-overlay-cat">Admin &amp; Systems</div>
+        </div>
+        <div class="work-label">Notion System</div>
+      </div>
+      <div class="work-item reveal reveal-delay-2" style="background:var(--beige3);">
+        <div class="work-bg">NL</div>
+        <div class="work-overlay">
+          <div class="work-overlay-title">Email Newsletter Design</div>
+          <div class="work-overlay-cat">Email Marketing</div>
+        </div>
+        <div class="work-label">Newsletter</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div class="section-wrap">
+    <div class="reveal">
+      <p class="section-label">Client Love</p>
+      <h2 class="section-title">What my clients <em>say</em></h2>
+    </div>
+    <div class="testimonials-grid">
+      <div class="testimonial-card reveal">
+        <div class="testimonial-stars">★ ★ ★ ★ ★</div>
+        <div class="testimonial-text">"Janina is hands-down the best VA I've worked with. She's incredibly organized, proactive, and always delivers above expectations. My Instagram grew by 300% in just 3 months!"</div>
+        <div class="testimonial-author">
+          <div class="author-avatar">SK</div>
+          <div>
+            <div class="author-name">Sarah Kim</div>
+            <div class="author-role">E-Commerce Owner, USA</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card reveal reveal-delay-1">
+        <div class="testimonial-stars">★ ★ ★ ★ ★</div>
+        <div class="testimonial-text">"Working with Janina has been a game-changer for my business. She manages everything so smoothly — I finally have time to focus on what I love. Highly recommend her!"</div>
+        <div class="testimonial-author">
+          <div class="author-avatar">LM</div>
+          <div>
+            <div class="author-name">Luke Morris</div>
+            <div class="author-role">Business Coach, UK</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card reveal">
+        <div class="testimonial-stars">★ ★ ★ ★ ★</div>
+        <div class="testimonial-text">"Janina is so reliable and detail-oriented. She took over my chaotic inbox and transformed it into something I actually enjoy opening. Professional, warm, and extremely skilled."</div>
+        <div class="testimonial-author">
+          <div class="author-avatar">AT</div>
+          <div>
+            <div class="author-name">Anna Torres</div>
+            <div class="author-role">Online Entrepreneur, AU</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card reveal reveal-delay-1">
+        <div class="testimonial-stars">★ ★ ★ ★ ★</div>
+        <div class="testimonial-text">"I was skeptical at first, but Janina proved me wrong immediately. Her content creation skills are top-tier and her turnaround time is unbelievable. She's an absolute asset!"</div>
+        <div class="testimonial-author">
+          <div class="author-avatar">GR</div>
+          <div>
+            <div class="author-name">Greg Reyes</div>
+            <div class="author-role">Brand Founder, Canada</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CERTIFICATES -->
+<section id="certificates">
+  <div class="section-wrap">
+    <div class="reveal">
+      <p class="section-label">Credentials</p>
+      <h2 class="section-title">My <em>Certificates</em></h2>
+    </div>
+    <div class="certs-grid">
+      <div class="cert-card reveal">
+        <div class="cert-icon">VA</div>
+        <div class="cert-title">Virtual Assistant Masterclass</div>
+        <div class="cert-issuer">John Pagulayan</div>
+        <div class="cert-year">2021</div>
+      </div>
+      <div class="cert-card reveal reveal-delay-1">
+        <div class="cert-icon">SM</div>
+        <div class="cert-title">Social Media Marketing</div>
+        <div class="cert-issuer">FVA Consultancy</div>
+        <div class="cert-year">2022</div>
+      </div>
+      <div class="cert-card reveal reveal-delay-2">
+        <div class="cert-icon">GD</div>
+        <div class="cert-title">Graphic Design — Canva Pro</div>
+        <div class="cert-issuer">Udemy</div>
+        <div class="cert-year">2022</div>
+      </div>
+      <div class="cert-card reveal reveal-delay-3">
+        <div class="cert-icon">DM</div>
+        <div class="cert-title">Digital Marketing Fundamentals</div>
+        <div class="cert-issuer">Google Digital Garage</div>
+        <div class="cert-year">2023</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-wrap">
+    <div class="contact-grid">
+      <div class="contact-left reveal">
+        <p class="section-label">Get In Touch</p>
+        <h2 class="section-title">Let's work <em>together</em></h2>
+        <p class="contact-intro">Ready to delegate and reclaim your time? I'd love to learn about your business and explore how I can help you grow. Reach out — I respond within 24 hours!</p>
+        <div class="contact-details">
+          <a href="mailto:janina@email.com" class="contact-row">
+            <div class="contact-row-icon">@</div>
+            <div>
+              <div class="contact-row-label">Email</div>
+              <div class="contact-row-value">janina@email.com</div>
+            </div>
+          </a>
+          <a href="https://wa.me/63900000000" class="contact-row">
+            <div class="contact-row-icon">WA</div>
+            <div>
+              <div class="contact-row-label">WhatsApp</div>
+              <div class="contact-row-value">+63 900 000 0000</div>
+            </div>
+          </a>
+          <a href="https://linkedin.com" class="contact-row">
+            <div class="contact-row-icon">in</div>
+            <div>
+              <div class="contact-row-label">LinkedIn</div>
+              <div class="contact-row-value">linkedin.com/in/janinacordova</div>
+            </div>
+          </a>
+          <a href="https://instagram.com" class="contact-row">
+            <div class="contact-row-icon">IG</div>
+            <div>
+              <div class="contact-row-label">Instagram</div>
+              <div class="contact-row-value">@janinacordova</div>
+            </div>
+          </a>
+        </div>
+      </div>
+      <div class="form-wrap reveal reveal-delay-1">
+        <h3>Send a message</h3>
+        <form onsubmit="handleSubmit(event)">
+          <div class="form-row">
+            <div class="form-group">
+              <label>First Name</label>
+              <input type="text" placeholder="Maria" required>
+            </div>
+            <div class="form-group">
+              <label>Last Name</label>
+              <input type="text" placeholder="Santos" required>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Email Address</label>
+            <input type="email" placeholder="you@example.com" required>
+          </div>
+          <div class="form-group">
+            <label>Service Needed</label>
+            <select>
+              <option>Social Media Management</option>
+              <option>General VA Services</option>
+              <option>Content Creation</option>
+              <option>Executive Assistance</option>
+              <option>Full-time VA Package</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Your Message</label>
+            <textarea placeholder="Tell me about your business and what you need help with..."></textarea>
+          </div>
+          <button type="submit" class="form-submit">Send Message</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span class="footer-brand">Janina Cordova</span>
+  <p>&copy; 2025 Janina Cordova. All rights reserved.</p>
+  <p>Made with care · Philippines</p>
+</footer>
+
+<script>
+const reveals=document.querySelectorAll('.reveal');
+const obs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){e.target.classList.add('visible');obs.unobserve(e.target);}
+  });
+},{threshold:0.1});
+reveals.forEach(r=>obs.observe(r));
+
+function handleSubmit(e){
+  e.preventDefault();
+  const btn=e.target.querySelector('.form-submit');
+  btn.textContent='Message Sent!';
+  btn.style.background='#6B9E78';
+  btn.disabled=true;
+  setTimeout(()=>{
+    btn.textContent='Send Message';
+    btn.style.background='';
+    btn.disabled=false;
+    e.target.reset();
+  },3000);
+}
+</script>
+</body>
+</html>
